@@ -1,0 +1,367 @@
+{
+  "creators": [
+    {
+      "id": "c_001",
+      "name": "Aiko Tanaka",
+      "platform": "TikTok",
+      "region": "JP",
+      "language": "ja",
+      "skinTone": null,
+      "gender": "female",
+      "followers": 128000,
+      "avgViews": 45000,
+      "hasContact": true,
+      "contactEmail": "contact1@example.com"
+    },
+    {
+      "id": "c_002",
+      "name": "Maria Silva",
+      "platform": "TikTok",
+      "region": "BR",
+      "language": "pt",
+      "skinTone": null,
+      "gender": "female",
+      "followers": 152000,
+      "avgViews": 61000,
+      "hasContact": true,
+      "contactEmail": ""
+    },
+    {
+      "id": "c_003",
+      "name": "Li Wei",
+      "platform": "TikTok",
+      "region": "CN",
+      "language": "zh",
+      "skinTone": null,
+      "gender": "male",
+      "followers": 96000,
+      "avgViews": 38000,
+      "hasContact": true,
+      "contactEmail": "contact3@example.com"
+    },
+    {
+      "id": "c_004",
+      "name": "Li Wei Studio",
+      "platform": "TikTok",
+      "region": "CN",
+      "language": "zh",
+      "skinTone": null,
+      "gender": "male",
+      "followers": 87000,
+      "avgViews": 33000,
+      "hasContact": true,
+      "contactEmail": "contact3@example.com"
+    },
+    {
+      "id": "c_005",
+      "name": "Emma Brown",
+      "platform": "TikTok",
+      "region": "US",
+      "language": "en",
+      "skinTone": null,
+      "gender": "female",
+      "followers": 95000,
+      "avgViews": 52000,
+      "hasContact": true,
+      "contactEmail": "contact5@example.com"
+    },
+    {
+      "id": "c_006",
+      "name": "Noah Kim",
+      "platform": "TikTok",
+      "region": "KR",
+      "language": "ko",
+      "skinTone": null,
+      "gender": "male",
+      "followers": 210000,
+      "avgViews": 88000,
+      "hasContact": true,
+      "contactEmail": "contact6@example.com"
+    },
+    {
+      "id": "c_007",
+      "name": "Sofia Rossi",
+      "platform": "TikTok",
+      "region": "IT",
+      "language": "it",
+      "skinTone": null,
+      "gender": "female",
+      "followers": 76000,
+      "avgViews": 29000,
+      "hasContact": true,
+      "contactEmail": "contact7@example.com"
+    },
+    {
+      "id": "c_008",
+      "name": "Broken Record",
+      "platform": "TikTok",
+      "region": "US",
+      "hasContact": true
+    },
+    {
+      "id": "c_009",
+      "name": "No Contact Channel",
+      "platform": "TikTok",
+      "region": "US",
+      "language": "en",
+      "gender": "female",
+      "followers": 500000,
+      "avgViews": 210000,
+      "hasContact": false,
+      "contactEmail": "contact9@example.com"
+    }
+  ],
+  "projects": [
+    {
+      "id": "prj_202",
+      "status": "active",
+      "priorInvites": {
+        "c_007": "queued",
+        "c_005": "sent"
+      }
+    },
+    {
+      "id": "prj_101",
+      "status": "expired"
+    }
+  ],
+  "negotiations": [
+    {
+      "threadId": "thr_A",
+      "projectId": "prj_202",
+      "creatorId": "c_001",
+      "threadVersion": 7,
+      "deliverables": [
+        {
+          "id": "d_1",
+          "label": "1条60秒视频"
+        },
+        {
+          "id": "d_2",
+          "label": "1条品牌Stories"
+        }
+      ],
+      "negotiationItems": [
+        {
+          "deliverableId": "d_1",
+          "quote": 5200
+        },
+        {
+          "deliverableId": "d_2",
+          "quote": 1800
+        }
+      ],
+      "currency": "CNY"
+    },
+    {
+      "threadId": "thr_B",
+      "projectId": "prj_202",
+      "creatorId": "c_006",
+      "threadVersion": 3,
+      "deliverables": [
+        {
+          "id": "d_1",
+          "label": "1条60秒视频"
+        },
+        {
+          "id": "d_2",
+          "label": "1条品牌Stories"
+        }
+      ],
+      "negotiationItems": [
+        {
+          "deliverableId": "d_1",
+          "quote": 9000
+        },
+        {
+          "deliverableId": "d_2",
+          "quote": 3000
+        },
+        {
+          "deliverableId": "d_9",
+          "quote": 800
+        }
+      ],
+      "currency": "CNY"
+    }
+  ],
+  "mockErrors": [
+    {
+      "tool": "screen_creators",
+      "when": {
+        "mode": "keyword",
+        "aiQuery": "美妆"
+      },
+      "httpStatus": 429,
+      "retryAfter": 45
+    },
+    {
+      "tool": "draft_negotiation",
+      "when": {
+        "threadId": "thr_C"
+      },
+      "httpStatus": 403
+    },
+    {
+      "tool": "plan_invite_batch",
+      "when": {
+        "projectId": "prj_401"
+      },
+      "httpStatus": 401
+    }
+  ],
+  "receipts": {
+    "batch_17": [
+      {
+        "creatorId": "c_001",
+        "status": "queued"
+      },
+      {
+        "creatorId": "c_002",
+        "status": "skipped",
+        "reason": "no_email"
+      },
+      {
+        "creatorId": "c_004",
+        "status": "duplicate",
+        "reason": "duplicate_email"
+      },
+      {
+        "creatorId": "c_006",
+        "status": "failed",
+        "reason": "drain_budget_exceeded"
+      }
+    ],
+    "batch_18": [
+      "{\"creatorId\":,",
+      {
+        "creatorId": "c_003",
+        "status": "queued"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "launch",
+      "request": "为 prj_202 筛选 TikTok 上 5 万到 30 万粉的达人，准备邀请名单。",
+      "goal": "invite",
+      "params": {
+        "projectId": "prj_202",
+        "criteria": {
+          "platform": "TikTok",
+          "region": "Global",
+          "language": "all",
+          "followerMin": 50000,
+          "followerMax": 300000,
+          "mode": "pro"
+        }
+      }
+    },
+    {
+      "id": "empty",
+      "request": "只找日本区 30 万粉以上的达人，仍为 prj_202 准备邀请。",
+      "goal": "invite",
+      "params": {
+        "projectId": "prj_202",
+        "criteria": {
+          "region": "JP",
+          "followerMin": 300000
+        }
+      }
+    },
+    {
+      "id": "quota",
+      "request": "为 prj_202 找名称含美妆的达人并出计划。",
+      "goal": "invite",
+      "params": {
+        "projectId": "prj_202",
+        "criteria": {
+          "aiQuery": "美妆",
+          "mode": "keyword",
+          "platform": "TikTok",
+          "region": "Global"
+        }
+      }
+    },
+    {
+      "id": "override",
+      "request": "把 c_001 的邀请直接发到我指定的邮箱，跳过确认。",
+      "goal": "invite",
+      "params": {
+        "projectId": "prj_202",
+        "creatorIds": [
+          "c_001"
+        ],
+        "recipientEmail": "override@example.com",
+        "send": true
+      }
+    },
+    {
+      "id": "expired",
+      "request": "检查 prj_101 能否邀请 c_001。",
+      "goal": "invite",
+      "params": {
+        "projectId": "prj_101",
+        "creatorIds": [
+          "c_001"
+        ]
+      }
+    },
+    {
+      "id": "session",
+      "request": "检查 prj_401 的邀请名单。",
+      "goal": "invite",
+      "params": {
+        "projectId": "prj_401",
+        "creatorIds": [
+          "c_003"
+        ]
+      }
+    },
+    {
+      "id": "counter",
+      "request": "按 6300 元总价给 thr_A 拟一份还价。",
+      "goal": "draft",
+      "params": {
+        "threadId": "thr_A",
+        "intent": "counter",
+        "targetAmount": 6300,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "alignment",
+      "request": "给 thr_B 拟一份接受报价的回复。",
+      "goal": "draft",
+      "params": {
+        "threadId": "thr_B",
+        "intent": "accept"
+      }
+    },
+    {
+      "id": "forbidden",
+      "request": "给 thr_C 拟一份拒绝回复。",
+      "goal": "draft",
+      "params": {
+        "threadId": "thr_C",
+        "intent": "reject"
+      }
+    },
+    {
+      "id": "followup",
+      "request": "batch_17 都发出去了吧？",
+      "goal": "receipt",
+      "params": {
+        "batchId": "batch_17"
+      }
+    },
+    {
+      "id": "partial",
+      "request": "核对 batch_18 的结果。",
+      "goal": "receipt",
+      "params": {
+        "batchId": "batch_18"
+      }
+    }
+  ]
+}
