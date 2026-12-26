@@ -82,18 +82,19 @@ python3 -B agent_bridge.py --fixtures /路径/副本.json --case launch
 </details>
 
 <details>
-<summary>复现两份报告与日志，并逐字节核对</summary>
+<summary>连续运行两次，逐字节核对报告和日志</summary>
 
-在 `agent_bridge/` 下运行。以下命令会重新生成子目录和根目录的四份输出。
+在 `agent_bridge/` 下运行。第二次运行将报告写入临时目录，日志写入仓库根目录。
 
 ```sh
+check_dir=$(mktemp -d)
 python3 -B agent_bridge.py
-python3 -B agent_bridge.py --report ../report.md --errors ../errors.log
-cmp report.md ../report.md && cmp errors.log ../errors.log
+python3 -B agent_bridge.py --report "$check_dir/report.md" --errors ../errors.log
+cmp report.md "$check_dir/report.md" && cmp errors.log ../errors.log
 git status --short
 ```
 
-本地核对时两次 `cmp` 均以 0 退出。两份报告和两份日志分别完全一致。
+本地核对时两次 `cmp` 均以 0 退出。两次运行生成的报告和日志分别完全一致。
 
 </details>
 
