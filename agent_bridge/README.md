@@ -6,7 +6,9 @@
 
 ## 快速运行
 
-在仓库根目录执行。只用 Python 标准库，无需安装依赖、配置凭据或联网。
+**运行依赖**　命令行工具和 34 项单元测试只用 Python 标准库。实测版本为 Python 3.12.16 和 3.15.2。无需联网、密钥或模型服务。
+
+从仓库根目录开始执行。后续命令均在 `agent_bridge/` 下运行。
 
 ```sh
 cd agent_bridge
@@ -14,19 +16,36 @@ python3 -B -m unittest test_agent_bridge.py
 python3 -B agent_bridge.py
 ```
 
-**实测**　Python 3.12.16 和 3.15.2 各通过 34 项测试。默认命令生成 `report.md`、`errors.log`，并打印以下摘要。
+### 实测输出
+
+以下是 Python 3.15.2 下依次执行单元测试和批量回放的终端输出。测试耗时会随环境变化。Python 3.12.16 下也通过了全部 34 项测试。
 
 ```text
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 0.103s
+
+OK
 cases=11 decisions=21 errors=5
 ```
 
-11 个场景共产生 21 条对象决策。5 条异常来自刻意设置的缺字段、损坏的 JSON、429、401 和 403，均已隔离。
+批量回放读取 [fixtures.json](fixtures/fixtures.json)，将 11 个场景的 21 条决策写入 [report.md](report.md)。`errors=5` 统计的是模拟数据中隔离的 5 条异常，单元测试全部通过。
+
+[errors.log](errors.log) 的原始输出如下。第一列为错误类别，第二列为场景或记录位置，行号从 1 开始。
+
+```text
+http_401_403	forbidden
+http_401_403	session
+http_429	quota
+json_parse	batch_18/1
+missing_field	creators[8]
+```
 
 <a id="launch"></a>
 
-## 先看一个完整例子
+## 复现一次邀请预览
 
-在 `agent_bridge/` 目录执行。单个场景只打印 JSON，不会覆盖报告。
+单个场景只打印 JSON，不会覆盖报告。
 
 ```sh
 python3 -B agent_bridge.py --case launch
@@ -41,11 +60,11 @@ python3 -B agent_bridge.py --case launch
 
 **如何核对重复行？** 第 6 行 `c_004` 的 `duplicateOfRow=4` 指向第 4 行 `c_003`。两者共用邮箱，预览中保留第 4 行。工具返回行号，不返回地址。
 
-## 换一个场景
+## 其他场景的实测结果
 
-把命令末尾的 `launch` 换成下表中的场景名。建议依次看 `empty`、`override` 和 `followup`，检查程序在什么情况下停止调用。
+将命令末尾的 `launch` 换成下表中的场景名即可复现。
 
-| 场景 | 预期行为 |
+| 场景 | 运行结果 |
 | --- | --- |
 | `empty` | 零命中，先询问是否调整条件 |
 | `quota` | 收到 429，保留 45 秒退避间隔 |
@@ -60,9 +79,17 @@ python3 -B agent_bridge.py --case launch
 
 > 共 4 行。入队 1，跳过 1，重复 1，需重试 1，待核对 0。无法确认全部发出或送达。
 
-## 验证范围
+## 哪些结论经过核对？
 
-**已运行**　筛选、去重、200 个邮箱与 1,000 行边界、交付项对齐、工具选择、越权拦截、回执隔离和 MCP 子进程交互。另用 Draft 2020-12 校验器检查 4 份 Schema、9 次调用和 21 条决策。
+| 验证方式 | 检查动作 | 核对结果 |
+| --- | --- | --- |
+| 单元测试 | 运行 `PlanInviteBatchTest` 和 `NegotiationTest` | 按有效邮箱去重后最多保留 200 个，超过 1,000 行整批拒绝。交付项缺失或重复引用时，对齐校验不通过。 |
+| 对照输入和调用记录 | 将 `launch` 的候选 ID 与预览参数逐个比较 | 7 个 ID 顺序一致。`override` 的 `trace` 为空，自定义收件人未进入工具。 |
+| 对照历史回执和报告 | 逐行比对 `batch_17` 的 4 条记录 | 第 1 行只标入队，第 2、3 行未发送，第 4 行标为需重试。 |
+| 对照输入和日志 | 查看第 8 条达人记录和 `batch_18` | `c_008` 缺 `followers`。回执首行 JSON 损坏，下一行 `c_003` 仍出现在报告中。 |
+| 连跑两次 | 用 `cmp` 分别比较报告和日志 | 两组文件均逐字节一致，命令见下方。 |
+
+**额外校验**　单独使用 `jsonschema 4.26.0` 的 `Draft202012Validator` 检查[答卷](../answer.md#q2)中的 4 份 Schema。逐场景将 `trace[].params` 与对应工具输入契约比对，将 `decisions[]` 与输出契约比对。9 次调用、21 条决策均通过。日常运行和单元测试无需安装该包。
 
 **未联调**　模型理解、生产 HTTPS、Claude Code、n8n、计费与真实投递。场景中的 `request` 是原话，`goal` 和 `params` 是预先标注的意图。仅修改原话不会改变回放路径。
 
@@ -73,7 +100,7 @@ python3 -B agent_bridge.py --case launch
 - `--report` 和 `--errors` 指定输出路径，默认写入脚本所在目录。
 - 若整份 JSON 无法解析，批量模式会记录错误并以非零状态退出。此时请勿把旧报告当作新结果。
 
-把测试数据复制一份，将 `launch` 的 `criteria` 改为 `{"region":"JP"}`。下面的命令应只把 `c_001` 交给预览工具。
+复制测试数据，将 `launch` 的 `params.criteria` 改为 `{"region":"JP"}`。将命令中的路径替换为副本路径。实测只有 `c_001` 进入预览。
 
 ```sh
 python3 -B agent_bridge.py --fixtures /路径/副本.json --case launch
@@ -84,7 +111,7 @@ python3 -B agent_bridge.py --fixtures /路径/副本.json --case launch
 <details>
 <summary>连续运行两次，逐字节核对报告和日志</summary>
 
-在 `agent_bridge/` 下运行。第二次运行将报告写入临时目录，日志写入仓库根目录。
+以下核对命令用到 `mktemp`、`cmp` 和 Git，适用于 macOS 或 Linux。第二次运行将报告写入临时目录，日志写入仓库根目录。
 
 ```sh
 check_dir=$(mktemp -d)

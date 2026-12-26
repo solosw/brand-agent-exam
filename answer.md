@@ -330,8 +330,8 @@
 
 ### 输入、输出与配置
 
-- `--fixtures` 读取达人、项目、报价线程、历史回执和回放场景。
-- `--report` 写入分类报告，`--errors` 写入错误码与位置。
+- `--fixtures` 读取 JSON 对象，包含 `creators`、`projects`、`negotiations`、`receipts`、`cases` 和模拟错误 `mockErrors`。
+- `--report` 按分类列出对象、证据和下一步，`--errors` 每行用制表符分隔错误码与位置。见[运行命令和实测输出](agent_bridge/README.md)。
 - `--case ID` 只打印该场景的 JSON，`--mcp` 启动本地工具服务。
 
 ### Claude Code 与 n8n 接入
@@ -351,7 +351,7 @@
 
 </details>
 
-**n8n**　触发后只保留目标与参数，用白名单选择固定路由。HTTP 节点以 POST 发送 JSON，返回状态码、响应头和业务结果。Switch 按下表分流，网络异常走错误输出。只有用户要求邀请且筛选有命中时才继续预览。
+**n8n**　`Trigger → Edit Fields → HTTP Request → Switch`。保留 `goal` 和 `params`，由白名单选择固定 URL，使用 `POST` 发送校验后的 JSON 参数。开启 `Include Response Headers and Status` 和 `Never Error`，让 Switch 按 `statusCode` 分流，429 从 `headers` 读取 `Retry-After`。网络异常走错误输出并转人工。只有用户要求邀请且 `body` 中存在候选时才继续预览。
 
 | 情况 | 负责方 | 处理方式 |
 | --- | --- | --- |
